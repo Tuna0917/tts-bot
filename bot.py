@@ -97,6 +97,13 @@ ROLE_MENTION_RE = re.compile(r"<@&(\d+)>")
 CHANNEL_MENTION_RE = re.compile(r"<#(\d+)>")
 URL_RE = re.compile(r"https?://\S+")
 
+KOR_REPLACE = [
+    ("ㅇㅈ", "인정"),
+    ("ㅇㅋ", "오키"),
+    ("ㅋㅋ", "키키"),
+    ("ㅇㅇ", "이응이응"),
+]
+
 
 def sanitize_text(s: str, max_len: int) -> str:
     s = s.strip()
@@ -106,6 +113,8 @@ def sanitize_text(s: str, max_len: int) -> str:
     s = CHANNEL_MENTION_RE.sub(" 채널 참조 ", s)
     # 디스코드 마크다운 가볍게 정리
     s = s.replace("**", "").replace("__", "").replace("~~", "").replace("*", "")
+    for o, r in KOR_REPLACE:
+        s = s.replace(o, r)
     if len(s) > max_len:
         s = s[:max_len] + "…"
     return s
